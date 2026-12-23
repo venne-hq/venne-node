@@ -37,7 +37,7 @@ export interface AccountResponse {
   /** The person's phone number, in E.164 format. `null` when the account has none. */
   phone: string | null;
   address: PublicAddress | null;
-  /** The ID of the artefact holding the person's face scan, prefixed with `art_`. The image is never returned. `null` when the account has none. */
+  /** The ID of the artefact holding the person's face, prefixed with `art_`. Either a `FACE_SCAN` you uploaded or the `LIVENESS_SCAN` from their verification. `null` when the account has none. */
   face_scan_id: string | null;
   /** Whether an account is monitored, and since when. */
   monitoring: AccountMonitoring;

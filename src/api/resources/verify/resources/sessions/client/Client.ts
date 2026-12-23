@@ -247,7 +247,7 @@ A person can have one session at a time per flow. A session stops counting once 
 
 Every session belongs to an account. A session you create with `account_id` belongs to that account.
 
-For someone new, Venne creates an account from the details you send, which you use to check their risk, monitor them and verify them again. When they finish, any detail the account is missing is filled in from their verified evidence. Details already on the account don't change.
+For someone new, Venne creates an account from the details you send, which you use to check their risk, monitor them and verify them again. When they finish, any detail the account is missing is filled in from their verified evidence, including their face. Details already on the account don't change.
 
 Use the session's `account_id` for the person's later sessions. A session without it creates another account.
 

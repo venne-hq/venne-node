@@ -14,7 +14,7 @@ export interface ArtefactResponse {
 | `DIGITAL_ID_DOCUMENT` | The document behind a digital ID, as a PDF. A verification returns it. |
 | `DIGITAL_ID_PHOTO` | The person's photo from a digital ID. A verification returns it. |
 | `EVIDENCE_DOCUMENT` | A photo ID image or document the person sent during a verification session. A verification returns it. |
-| `LIVENESS_SCAN` | A still of the person's face, taken by the liveness check during a verification session. A verification returns it. |
+| `LIVENESS_SCAN` | A still of the person's face, taken by the liveness check during a verification session. Returned by a verification, and as an account's face. |
 | `VERIFICATION_REPORT` | A verification session's PDF report. A verification returns it. | */
   purpose: ArtefactPurposeName;
   /** The file's media type, such as `image/jpeg` or `application/pdf`. */
