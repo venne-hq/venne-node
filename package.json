@@ -1,0 +1,175 @@
+{
+  "name": "@venne-app/node",
+  "version": "0.1.0",
+  "description": "Vouchsafe V2 API — experimental endpoints.",
+  "source": "./src/index.ts",
+  "type": "commonjs",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.mjs",
+  "browser": {
+    "fs": false,
+    "os": false,
+    "path": false,
+    "stream": false,
+    "crypto": false
+  },
+  "types": "./dist/cjs/index.d.ts",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "test": "vitest",
+    "build": "pnpm build:cjs && pnpm build:esm",
+    "build:cjs": "tsc --project ./tsconfig.cjs.json",
+    "build:esm": "tsc --project ./tsconfig.esm.json && node scripts/rename-to-esm-files.js dist/esm",
+    "format": "biome format --write --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+    "format:check": "biome format --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+    "lint": "biome lint --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+    "lint:fix": "biome lint --fix --unsafe --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+    "check": "biome check --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+    "check:fix": "biome check --fix --unsafe --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+    "prepublishOnly": "chmod +x ./scripts/prepublish.sh && ./scripts/prepublish.sh && npm run build",
+    "test-example": "cd examples && tsc --noEmit"
+  },
+  "keywords": [
+    "typescript",
+    "sdk",
+    "api",
+    "client"
+  ],
+  "files": [
+    "dist",
+    "reference.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "author": "Vouchsafe",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/venne-hq/venne-node.git"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^22.14.0",
+    "vitest": "^3.2.4",
+    "@biomejs/biome": "2.4.10",
+    "webpack": "^5.105.4",
+    "ts-loader": "^9.5.4"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.mts",
+        "default": "./dist/esm/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      },
+      "default": "./dist/cjs/index.js"
+    },
+    "./package.json": "./package.json",
+    "./accounts": {
+      "import": {
+        "types": "./dist/esm/api/resources/accounts/exports.d.mts",
+        "default": "./dist/esm/api/resources/accounts/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/accounts/exports.d.ts",
+        "default": "./dist/cjs/api/resources/accounts/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/accounts/exports.js"
+    },
+    "./alerts": {
+      "import": {
+        "types": "./dist/esm/api/resources/alerts/exports.d.mts",
+        "default": "./dist/esm/api/resources/alerts/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/alerts/exports.d.ts",
+        "default": "./dist/cjs/api/resources/alerts/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/alerts/exports.js"
+    },
+    "./artefacts": {
+      "import": {
+        "types": "./dist/esm/api/resources/artefacts/exports.d.mts",
+        "default": "./dist/esm/api/resources/artefacts/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/artefacts/exports.d.ts",
+        "default": "./dist/cjs/api/resources/artefacts/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/artefacts/exports.js"
+    },
+    "./oAuth": {
+      "import": {
+        "types": "./dist/esm/api/resources/oAuth/exports.d.mts",
+        "default": "./dist/esm/api/resources/oAuth/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/oAuth/exports.d.ts",
+        "default": "./dist/cjs/api/resources/oAuth/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/oAuth/exports.js"
+    },
+    "./postcodes": {
+      "import": {
+        "types": "./dist/esm/api/resources/postcodes/exports.d.mts",
+        "default": "./dist/esm/api/resources/postcodes/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/postcodes/exports.d.ts",
+        "default": "./dist/cjs/api/resources/postcodes/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/postcodes/exports.js"
+    },
+    "./risk": {
+      "import": {
+        "types": "./dist/esm/api/resources/risk/exports.d.mts",
+        "default": "./dist/esm/api/resources/risk/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/risk/exports.d.ts",
+        "default": "./dist/cjs/api/resources/risk/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/risk/exports.js"
+    },
+    "./risk/checks": {
+      "import": {
+        "types": "./dist/esm/api/resources/risk/resources/checks/exports.d.mts",
+        "default": "./dist/esm/api/resources/risk/resources/checks/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/risk/resources/checks/exports.d.ts",
+        "default": "./dist/cjs/api/resources/risk/resources/checks/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/risk/resources/checks/exports.js"
+    },
+    "./verify": {
+      "import": {
+        "types": "./dist/esm/api/resources/verify/exports.d.mts",
+        "default": "./dist/esm/api/resources/verify/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/verify/exports.d.ts",
+        "default": "./dist/cjs/api/resources/verify/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/verify/exports.js"
+    },
+    "./verify/sessions": {
+      "import": {
+        "types": "./dist/esm/api/resources/verify/resources/sessions/exports.d.mts",
+        "default": "./dist/esm/api/resources/verify/resources/sessions/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/verify/resources/sessions/exports.d.ts",
+        "default": "./dist/cjs/api/resources/verify/resources/sessions/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/verify/resources/sessions/exports.js"
+    }
+  }
+}
