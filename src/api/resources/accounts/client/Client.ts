@@ -299,7 +299,7 @@ A new account is monitored unless you send `monitoring: { enabled: false }`. Mon
 
   /**
  * Retrieves an account.
-Returns the account. An erased account returns its `id` with `deleted` set to `true`.
+Returns the account. An erased account returns its `id` with `deleted` set to `true`. An account merged into another also returns `merged_into`. Use that ID from then on.
  * @param {VenneApi.GetAccountsRequest} request
  * @param {AccountsClient.RequestOptions} [requestOptions] - Request-specific configuration.
  * @returns {HttpResponsePromise<VenneApi.GetAccountsResponse>} - The account
@@ -441,6 +441,7 @@ Returns the account's `id` with `deleted` set to `true`, even if it was already 
  * @throws {@link VenneApi.UnauthorizedError}
  * @throws {@link VenneApi.ForbiddenError}
  * @throws {@link VenneApi.NotFoundError}
+ * @throws {@link VenneApi.ConflictError}
  * @throws {@link VenneApi.UnprocessableEntityError}
  * @throws {@link VenneApi.TooManyRequestsError}
  * @throws {@link VenneApi.ServiceUnavailableError}
@@ -482,7 +483,7 @@ Returns the account's `id` with `deleted` set to `true`, even if it was already 
         contentType: ContentType.Json,
         status: 200,
       })
-      .setDeclaredErrorStatuses([401, 403, 404, 422, 429, 503])
+      .setDeclaredErrorStatuses([401, 403, 404, 409, 422, 429, 503])
       .addPathParam({
         key: 'id',
         value: request.id,
@@ -508,6 +509,7 @@ A closed account isn't monitored, so its `monitoring.enabled` is `false`. Its al
  * @throws {@link VenneApi.ForbiddenError}
  * @throws {@link VenneApi.NotFoundError}
  * @throws {@link VenneApi.MethodNotAllowedError}
+ * @throws {@link VenneApi.ConflictError}
  * @throws {@link VenneApi.UnprocessableEntityError}
  * @throws {@link VenneApi.TooManyRequestsError}
  * @throws {@link VenneApi.ServiceUnavailableError}
@@ -549,7 +551,7 @@ A closed account isn't monitored, so its `monitoring.enabled` is `false`. Its al
         contentType: ContentType.Json,
         status: 200,
       })
-      .setDeclaredErrorStatuses([401, 403, 404, 405, 422, 429, 503])
+      .setDeclaredErrorStatuses([401, 403, 404, 405, 409, 422, 429, 503])
       .addPathParam({
         key: 'id',
         value: request.id,
@@ -575,6 +577,7 @@ Monitoring resumes, with its original `monitoring.enabled_at`, if the account wa
  * @throws {@link VenneApi.ForbiddenError}
  * @throws {@link VenneApi.NotFoundError}
  * @throws {@link VenneApi.MethodNotAllowedError}
+ * @throws {@link VenneApi.ConflictError}
  * @throws {@link VenneApi.UnprocessableEntityError}
  * @throws {@link VenneApi.TooManyRequestsError}
  * @throws {@link VenneApi.ServiceUnavailableError}
@@ -616,7 +619,7 @@ Monitoring resumes, with its original `monitoring.enabled_at`, if the account wa
         contentType: ContentType.Json,
         status: 200,
       })
-      .setDeclaredErrorStatuses([401, 403, 404, 405, 422, 429, 503])
+      .setDeclaredErrorStatuses([401, 403, 404, 405, 409, 422, 429, 503])
       .addPathParam({
         key: 'id',
         value: request.id,
@@ -646,6 +649,7 @@ In sandbox, a block applies to your sandbox only, and Venne doesn't review it. T
  * @throws {@link VenneApi.ForbiddenError}
  * @throws {@link VenneApi.NotFoundError}
  * @throws {@link VenneApi.MethodNotAllowedError}
+ * @throws {@link VenneApi.ConflictError}
  * @throws {@link VenneApi.ContentTooLargeError}
  * @throws {@link VenneApi.UnprocessableEntityError}
  * @throws {@link VenneApi.TooManyRequestsError}
@@ -689,7 +693,6 @@ In sandbox, a block applies to your sandbox only, and Venne doesn't review it. T
         contentType: ContentType.Json,
         status: 200,
       })
-      .setDeclaredErrorStatuses([401, 403, 404, 405, 413, 422, 429, 503])
       .addPathParam({
         key: 'id',
         value: request.id,

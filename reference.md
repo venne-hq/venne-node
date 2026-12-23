@@ -1421,7 +1421,7 @@ await client.accounts.create({
 <dl>
 <dd>
 
-Retrieves an account. Returns the account. An erased account returns its `id` with `deleted` set to `true`.
+Retrieves an account. Returns the account. An erased account returns its `id` with `deleted` set to `true`. An account merged into another also returns `merged_into`. Use that ID from then on.
 
 </dd>
 </dl>

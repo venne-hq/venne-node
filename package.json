@@ -1,7 +1,7 @@
 {
   "name": "@venne-app/node",
-  "version": "0.1.0",
-  "description": "Vouchsafe V2 API — experimental endpoints.",
+  "version": "0.1.1",
+  "description": "The official Node.js SDK for the Venne API.",
   "source": "./src/index.ts",
   "type": "commonjs",
   "main": "./dist/cjs/index.js",
@@ -41,7 +41,7 @@
     "README.md",
     "LICENSE"
   ],
-  "author": "Vouchsafe",
+  "author": "Venne",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/venne-hq/venne-node.git"

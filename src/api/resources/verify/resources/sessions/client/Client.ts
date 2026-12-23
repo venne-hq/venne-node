@@ -151,6 +151,7 @@ Returns a dictionary with a `data` property that contains up to `limit` verifica
  *
  * @throws {@link VenneApi.UnauthorizedError}
  * @throws {@link VenneApi.ForbiddenError}
+ * @throws {@link VenneApi.ConflictError}
  * @throws {@link VenneApi.UnprocessableEntityError}
  * @throws {@link VenneApi.TooManyRequestsError}
  * @throws {@link VenneApi.ServiceUnavailableError}
@@ -190,7 +191,7 @@ Returns a dictionary with a `data` property that contains up to `limit` verifica
         contentType: ContentType.Json,
         status: 200,
       })
-      .setDeclaredErrorStatuses([401, 403, 422, 429, 503])
+      .setDeclaredErrorStatuses([401, 403, 409, 422, 429, 503])
       .addQueryParam({
         key: 'account_id',
         value: request.account_id,

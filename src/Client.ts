@@ -87,8 +87,8 @@ export class VenneApiClient {
     const identityHeaders = {
       'X-Fern-Language': 'JavaScript',
       'X-Fern-SDK-Name': '@venne-app/node',
-      'X-Fern-SDK-Version': '0.1.0',
-      'User-Agent': '@venne-app/node/0.1.0',
+      'X-Fern-SDK-Version': '0.1.1',
+      'User-Agent': '@venne-app/node/0.1.1',
       'X-Fern-Runtime': RUNTIME.type,
       ...(RUNTIME.version !== undefined ? { 'X-Fern-Runtime-Version': RUNTIME.version } : {}),
     };

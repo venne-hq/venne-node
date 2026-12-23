@@ -55,10 +55,10 @@ export class RequestBuilder<Page extends unknown[] = unknown[]> {
       cookies: new Map(),
       tokenManager: new OAuthTokenManager(),
     };
-    this.addHeaderParam({ key: 'User-Agent', value: '@venne-app/node/0.1.0' });
+    this.addHeaderParam({ key: 'User-Agent', value: '@venne-app/node/0.1.1' });
     this.addHeaderParam({ key: 'X-Fern-Language', value: 'JavaScript' });
     this.addHeaderParam({ key: 'X-Fern-SDK-Name', value: '@venne-app/node' });
-    this.addHeaderParam({ key: 'X-Fern-SDK-Version', value: '0.1.0' });
+    this.addHeaderParam({ key: 'X-Fern-SDK-Version', value: '0.1.1' });
     this.addHeaderParam({ key: 'X-Fern-Runtime', value: RUNTIME.type });
     if (RUNTIME.version !== undefined) {
       this.addHeaderParam({ key: 'X-Fern-Runtime-Version', value: RUNTIME.version });

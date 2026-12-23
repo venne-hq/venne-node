@@ -2,13 +2,15 @@ import * as core from '../../core';
 import { DeletedResponseDeleted, deletedResponseDeleted } from './DeletedResponseDeleted';
 
 /**
- * An erased object.
+ * An erased object, or an account merged into another.
  */
 export interface DeletedResponse {
-  /** The ID of the erased object, with its prefix. */
+  /** The ID of the object, with its prefix. */
   id: string;
   /** Always `true`. */
   deleted: DeletedResponseDeleted;
+  /** The ID of the account this one was merged into, prefixed with `acc_`. Present only on a merged account. */
+  merged_into?: string;
 }
 
 export namespace DeletedResponse {
@@ -30,14 +32,14 @@ export const deletedResponseResponse = core.cast.object(
     if (raw === null || raw === undefined) {
       return raw;
     }
-    const __declaredKeys = new Set<string>(['id', 'deleted']);
+    const __declaredKeys = new Set<string>(['id', 'deleted', 'merged_into']);
     const __extras: { [key: string]: unknown } = {};
     for (const __key of globalThis.Object.keys(raw as object)) {
       if (!__declaredKeys.has(__key)) {
         __extras[__key] = (raw as { [key: string]: unknown })[__key];
       }
     }
-    return { ...__extras, id: raw['id'], deleted: raw['deleted'] };
+    return { ...__extras, id: raw['id'], deleted: raw['deleted'], merged_into: raw['merged_into'] };
   },
   ['id', 'deleted'],
 );
@@ -51,7 +53,7 @@ export const deletedResponseRequest = core.cast.object(
     if (raw === null || raw === undefined) {
       return raw;
     }
-    return { id: raw['id'], deleted: raw['deleted'] };
+    return { id: raw['id'], deleted: raw['deleted'], merged_into: raw['merged_into'] };
   },
   ['id', 'deleted'],
 );

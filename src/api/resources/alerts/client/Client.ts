@@ -85,6 +85,7 @@ Alerts aren't raised on their own in sandbox. [Trigger one from the dashboard](/
  *
  * @throws {@link VenneApi.UnauthorizedError}
  * @throws {@link VenneApi.ForbiddenError}
+ * @throws {@link VenneApi.ConflictError}
  * @throws {@link VenneApi.UnprocessableEntityError}
  * @throws {@link VenneApi.TooManyRequestsError}
  * @throws {@link VenneApi.ServiceUnavailableError}
@@ -124,7 +125,7 @@ Alerts aren't raised on their own in sandbox. [Trigger one from the dashboard](/
         contentType: ContentType.Json,
         status: 200,
       })
-      .setDeclaredErrorStatuses([401, 403, 422, 429, 503])
+      .setDeclaredErrorStatuses([401, 403, 409, 422, 429, 503])
       .addQueryParam({
         key: 'account_id',
         value: request.account_id,
