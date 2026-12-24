@@ -40,7 +40,7 @@ import {
 export interface RetrieveSessionResponse {
   /** The ID of the verification session, prefixed with `vs_`. */
   id: string;
-  /** See [How verification sessions work](/verification-sessions).
+  /** See [Verification sessions](/verification-sessions).
 
 | Value | Meaning |
 |---|---|
